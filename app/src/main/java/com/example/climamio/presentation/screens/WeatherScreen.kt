@@ -12,6 +12,7 @@ import coil.compose.rememberAsyncImagePainter
 import com.example.climamio.presentation.WeatherViewModel
 
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WeatherScreen(viewModel: WeatherViewModel = viewModel()) {
     val weather = viewModel.weatherInfo.value
@@ -29,16 +30,30 @@ fun WeatherScreen(viewModel: WeatherViewModel = viewModel()) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(text = weather.city, style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(8.dp))
-            Image(
-                painter = rememberAsyncImagePainter(model = weather.iconUrl),
-                contentDescription = "Weather Icon",
-                modifier = Modifier.size(100.dp)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(text = "${weather.temperature}°C", style = MaterialTheme.typography.headlineLarge)
-            Text(text = weather.description, style = MaterialTheme.typography.bodyLarge)
+            if (weather != null) {
+                Text(
+                    text = weather.city,
+                    style = MaterialTheme.typography.headlineMedium
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Image(
+                    painter = rememberAsyncImagePainter(model = weather.iconUrl),
+                    contentDescription = "Weather Icon",
+                    modifier = Modifier.size(100.dp)
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "${weather.temperature}°C",
+                    style = MaterialTheme.typography.headlineLarge
+                )
+                    Text(
+                        text = weather.description,
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+
+            } else {
+                CircularProgressIndicator()
+            }
         }
     }
 }

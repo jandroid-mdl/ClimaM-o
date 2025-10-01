@@ -58,5 +58,9 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation("io.coil-kt:coil-compose:2.2.2")
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+
+    implementation(libs.gson.converter)
+    implementation(libs.gson.core)
+    implementation(libs.retrofit)
 }
 
